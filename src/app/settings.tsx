@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useLock } from '../components/Lock';
-import { Button, Card, DeleteButton, FormScreen, Notice, Progress } from '../components/ui';
+import { Button, Card, DeleteButton, FormScreen, Input, Notice, Progress } from '../components/ui';
 import { Backup, BackupError, inspectBackup, Problem, restoreFiles, writeBackup } from '../lib/backup';
 import { exportFile, files, pickBackup } from '../lib/backupIo';
 import { formatDate, relativeDate } from '../lib/dates';
 import { formatSize, storageUsed } from '../lib/files';
 import { canLock, lockSupported, unlock } from '../lib/lock';
+import { ownerName } from '../lib/model';
 import type { Reader } from '../lib/zip';
 import { useStore } from '../store';
 import { color, space, type } from '../theme';
@@ -91,6 +92,7 @@ export default function Settings() {
   const b = found?.backup;
   return (
     <FormScreen>
+      <NameCard />
       {lockSupported && <LockCard />}
       <Card>
         <View style={{ gap: space.md }}>
@@ -136,6 +138,22 @@ export default function Settings() {
       )}
       {message && (message.good ? <Text accessibilityRole="alert" style={[type.strong, { color: color.brand }]}>{message.text}</Text> : <Notice tone="danger" text={message.text} />)}
     </FormScreen>
+  );
+}
+
+function NameCard() {
+  const { data, setName } = useStore();
+  const current = ownerName(data);
+  const [text, setText] = useState(current);
+  const changed = text.trim() !== current;
+  return (
+    <Card>
+      <View style={{ gap: space.md }}>
+        <Text style={type.heading}>Your name</Text>
+        <Input value={text} onChangeText={setText} placeholder="Name for the greeting" accessibilityLabel="Your name" autoCapitalize="words" autoCorrect={false} maxLength={40} />
+        {changed && <Button label="Save name" onPress={() => setName(text.trim())} />}
+      </View>
+    </Card>
   );
 }
 

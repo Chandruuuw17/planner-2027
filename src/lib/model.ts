@@ -116,10 +116,15 @@ export type Data = {
   timer?: StudyTimer;
   files: FileItem[];
   folders: Folder[];
+  /** The owner's name for the greeting; undefined until changed in Settings. */
+  name?: string;
   /** The date the last backup file was made. */
   lastBackup?: string;
 };
 export const emptyData: Data = { version: 1, tasks: [], entries: [], projects: [], walks: [], workouts: [], healthOn: false, healthKm: {}, subjects: [], studyLogs: [], files: [], folders: [] };
+
+/** The first name shown comes from .env.local, which is never uploaded. */
+export const ownerName = (d: Data) => d.name ?? process.env.EXPO_PUBLIC_OWNER_NAME ?? '';
 
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 

@@ -10,6 +10,10 @@ A personal planner for Android and iPhone. All data stays on the phone.
 
 `npm run web` opens a browser preview without reminders.
 
+## Your name
+
+Type it in Settings, or put `EXPO_PUBLIC_OWNER_NAME=YourName` in a file called `.env.local` before starting. That file is not uploaded to GitHub.
+
 ## Count walks automatically
 
 Expo Go cannot read Apple Health or Health Connect. That needs a test build of the app, made in Expo's cloud with a free Expo account:

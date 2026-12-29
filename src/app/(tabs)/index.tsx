@@ -8,7 +8,7 @@ import { formatDate } from '../../lib/dates';
 import { formatKm, formatMinutes, kmOn } from '../../lib/fitness';
 import { formatSize, storageUsed } from '../../lib/files';
 import { minutesOn } from '../../lib/learning';
-import { isOverdue, itemsOn, sortTasks } from '../../lib/model';
+import { isOverdue, itemsOn, ownerName, sortTasks } from '../../lib/model';
 import { studyStreak, walkStreak } from '../../lib/records';
 import { useStore } from '../../store';
 import { color, space, type } from '../../theme';
@@ -28,6 +28,7 @@ const inRow = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`} in 
 
 function Today() {
   const { data, today } = useStore();
+  const name = ownerName(data);
   const doneToday = data.tasks.filter((t) => t.doneOn === today).length;
   const open = sortTasks(data.tasks.filter((t) => !t.doneOn && t.due && t.due <= today));
   const late = open.filter((t) => isOverdue(t, today)).length;
@@ -37,7 +38,10 @@ function Today() {
 
   return (
     <>
-      <Text style={[type.body, { color: color.muted }]}>{formatDate(today, true)}</Text>
+      <View style={{ gap: 2 }}>
+        {!!name && <Text style={type.heading}>Hello, {name}</Text>}
+        <Text style={[type.body, { color: color.muted }]}>{formatDate(today, true)}</Text>
+      </View>
       <Card>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: space.lg }}>
           <Figure value={doneToday} label="done today" />

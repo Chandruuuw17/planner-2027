@@ -44,6 +44,7 @@ type Store = {
   /** Saves a restored planner, then clears away files it does not have. */
   replaceData: (d: Data) => Promise<void>;
   noteBackup: () => void;
+  setName: (name: string) => void;
   /** True when the last read of the health service failed. */
   healthFailed: boolean;
   connectHealth: () => Promise<HealthResult>;
@@ -169,6 +170,7 @@ export function StoreProvider({ children, fallback }: { children: ReactNode; fal
           const kept = new Set(next.files.map((f) => f.id));
           old.filter((f) => !kept.has(f.id)).forEach(remove);
         },
+        setName: (name) => change((d) => ({ ...d, name })),
         noteBackup: () => change((d) => ({ ...d, lastBackup: todayKey() })),
         addFiles: async (picked, folderId) => {
           const added: FileItem[] = [];
